@@ -3,7 +3,9 @@
 var S2 = (function () {
   'use strict';
   var WA = 'https://wa.me/50763601775', WA_TXT = 'WhatsApp · +507 6360-1775';
-  var PRIVACIDAD = 'https://eventos.s2techgroup.net/privacidad';
+  var PRIVACIDAD = 'privacidad.html';   // T121: aviso propio del sitio
+  /* T121 · Demo: un torneo con datos inventados, en la vista pública real (sirve el ambiente de ensayo) */
+  var DEMO = 'https://eventos.s2techgroup.net/?evento=9b92b8fe-c0ac-4e93-a595-f69183b2dc7a&api=https://s2mapi-ensayo.up.railway.app#general';
   var MSJ = 'M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4 3v-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z';
   var EXTRA = {
     es: { enviando: 'Enviando…', ok: 'Recibido. Te escribimos pronto por WhatsApp o correo.', mal: 'No se pudo enviar. Escríbenos por WhatsApp al +507 6360-1775.', acepto: 'Al enviar aceptas nuestro ', aviso: 'aviso de privacidad', falta: 'Escribe tu nombre y un WhatsApp o correo.' },
@@ -14,7 +16,8 @@ var S2 = (function () {
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function svg(d, n) { return '<svg class="linea" aria-hidden="true" viewBox="0 0 24 24" width="' + n + '" height="' + n + '"><path d="' + d + '"></path></svg>'; }
   function puntos(xs) { return '<ul class="lista">' + xs.map(function (x) { return '<li class="punto"><span>' + esc(x.t) + '</span></li>'; }).join('') + '</ul>'; }
-  function wa(clase) { return '<a class="' + clase + '" href="' + WA + '" rel="noopener">' + svg(MSJ, 20) + '<span>' + WA_TXT + '</span></a>'; }
+  /* T121 · El ícono oficial de WhatsApp */
+  function wa(clase) { return '<a class="' + clase + '" href="' + WA + '" rel="noopener"><img class="ico-wa" src="img/whatsapp.png" alt="" width="22" height="22"><span>' + WA_TXT + '</span></a>'; }
   function marca() { return '<span class="logo"><img src="' + IMG.logo + '" alt="S2" width="36" height="30"></span><span>Manager</span>'; }
   function dinero(n) { return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 
@@ -41,7 +44,7 @@ var S2 = (function () {
       + '<label>' + esc(t.form.necesidad) + '<select name="necesidad">' + t.form.opciones.map(function (o) { return '<option>' + esc(o.t) + '</option>'; }).join('') + '</select></label>'
       + '<button type="submit" class="btn pri">' + esc(t.form.boton) + '</button>'
       + '<p class="estado" role="status" hidden></p>'
-      + '<p>' + esc(x.acepto) + '<a href="' + PRIVACIDAD + '" rel="noopener">' + esc(x.aviso) + '</a>.</p></form></div></section>');
+      + '<p>' + esc(x.acepto) + '<a href="' + PRIVACIDAD + '">' + esc(x.aviso) + '</a>.</p></form></div></section>');
     // 3 · Cifras
     h.push('<section class="cifras" id="cifras" aria-label="' + esc(t.ui.cifras) + '"><div class="cont"><div class="fila">'
       + t.cifras.map(function (c) { return '<div class="cifra"><b data-cifra="' + esc(c.n) + '">' + esc(c.n) + '</b><span>' + esc(c.t) + '</span></div>'; }).join('')
@@ -64,7 +67,8 @@ var S2 = (function () {
       }).join('') + '</div><p class="pronto">' + esc(t.modulos.pronto) + '</p></div></section>');
     // 8 · Banda
     h.push('<section class="banda"><div class="cont"><div class="texto"><h2 class="h2">' + esc(t.vivo.titulo) + '</h2><p class="sub">' + esc(t.vivo.sub) + '</p>'
-      + '<div class="fila" style="gap:14px"><a class="btn pri" href="' + EV + '" rel="noopener">' + esc(t.vivo.cta1) + '</a><a class="btn claro" href="#demo">' + esc(t.vivo.cta2) + '</a></div>'
+      + '<div class="fila" style="gap:14px"><a class="btn pri" href="' + DEMO + '" rel="noopener" data-demo>' + esc(t.vivo.ctaDemo) + '</a><a class="btn claro" href="' + EV + '" rel="noopener">' + esc(t.vivo.cta1) + '</a><a class="btn claro" href="#demo">' + esc(t.vivo.cta2) + '</a></div>'
+      + '<p class="nota">' + esc(t.vivo.demoNota) + '</p>'
       + '<p class="nota">' + esc(t.vivo.nota) + '</p></div><div class="foto"><img src="' + IMG.mesa + '" alt="' + esc(t.vivo.alt) + '" loading="lazy" width="1160" height="854"></div></div></section>');
     // 9 · Pasos
     h.push('<section><div class="cont"><div class="cab"><h2 class="h2">' + esc(t.pasos.titulo) + '</h2></div><ol class="rejilla">'
@@ -103,7 +107,7 @@ var S2 = (function () {
     // 16 · Pie
     h.push('<footer class="pie"><div class="cont"><div class="col ancha"><span class="marca">' + marca() + '</span><span>' + esc(t.pie.producto) + '</span></div>'
       + '<div class="col"><b>' + esc(t.pie.contacto) + '</b><a href="mailto:soporte@s2techgroup.net">soporte@s2techgroup.net</a>' + wa('wa') + '</div>'
-      + '<div class="col"><b>' + esc(t.pie.legal) + '</b><a href="' + PRIVACIDAD + '" rel="noopener">' + esc(t.pie.privacidad) + '</a></div>'
+      + '<div class="col"><b>' + esc(t.pie.legal) + '</b><a href="' + PRIVACIDAD + '">' + esc(t.pie.privacidad) + '</a></div>'
       + '<div class="col"><b>' + esc(t.pie.accesos) + '</b><a href="' + EV + '" rel="noopener">' + esc(t.pie.eventos) + '</a><a href="' + RK + '" rel="noopener">Ranking</a><a href="' + CL + '" rel="noopener">' + esc(t.pie.portal) + '</a></div></div></footer>');
     return h.join('\n');
   }
