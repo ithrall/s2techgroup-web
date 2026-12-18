@@ -78,12 +78,17 @@ var S2 = (function () {
       + '<a class="enlace" style="margin-top:0" href="' + RK + '" rel="noopener">' + esc(t.caso.cta) + '</a></div><div class="tarjeta datos">'
       + t.caso.datos.map(function (d) { return '<div><b>' + esc(d.n) + '</b><span>' + esc(d.t) + '</span></div>'; }).join('') + '</div></div></section>');
     // 11 · Planes
-    h.push('<section class="planes" id="planes"><div class="cont"><div class="cab"><h2 class="h2">' + esc(t.planes.titulo) + '</h2><p class="sub">' + esc(t.planes.sub) + '</p></div><div class="fila">'
-      + t.planes.lista.map(function (p) {
-        return '<article class="tarjeta plan' + (p.destacado ? ' destacado' : '') + '"><p class="ceja">' + esc(p.k) + '</p><h3>' + esc(p.t) + '</h3>'
+    /* Planes del club (Gratuito y Premium) y, aparte, los de torneo: el club empieza en el Plan Gratuito y no se le «limita» nada */
+    function tarjetas(xs) {
+      return xs.map(function (p) {
+        return '<article class="tarjeta plan' + (p.destacado ? ' destacado' : '') + '"><p class="ceja">' + esc(p.k) + (p.pronto ? ' <span class="pronto">' + esc(p.pronto) + '</span>' : '') + '</p><h3>' + esc(p.t) + '</h3>'
           + '<p class="precio">' + esc(p.precio) + ' <small>' + esc(p.unidad) + '</small></p><p class="nota">' + esc(p.nota) + '</p>' + puntos(p.puntos)
           + '<a class="btn ' + (p.destacado ? 'pri' : 'borde') + '" href="' + p.href + '"' + (p.href.charAt(0) === '#' ? '' : ' rel="noopener"') + '>' + esc(p.cta) + '</a></article>';
-      }).join('') + '</div>'
+      }).join('');
+    }
+    h.push('<section class="planes" id="planes"><div class="cont"><div class="cab"><h2 class="h2">' + esc(t.planes.titulo) + '</h2><p class="sub">' + esc(t.planes.sub) + '</p></div>'
+      + '<p class="ceja grupo">' + esc(t.planes.clubes.k) + '</p><div class="fila clubes">' + tarjetas(t.planes.clubes.lista) + '</div>'
+      + '<p class="ceja grupo">' + esc(t.planes.torneo.k) + '</p><div class="fila">' + tarjetas(t.planes.lista) + '</div>'
       + '<article class="fed"><div class="texto"><p class="ceja" style="font-size:12px">' + esc(t.fed.k) + '</p><h3>' + esc(t.fed.t) + '</h3><p>' + esc(t.fed.sub) + '</p>' + puntos(t.fed.puntos) + '</div>'
       + '<div class="tramos"><div class="tramo"><span class="n">' + esc(t.fed.n1) + '</span><span class="p">$' + PRECIO.club + '</span><span class="u">' + esc(t.fed.u1) + '</span><span class="l">' + esc(t.fed.l1) + '</span></div>'
       + '<div class="tramo"><span class="n">' + esc(t.fed.n2) + '</span><span class="p">' + esc(t.fed.p2) + '</span><span class="u">' + esc(t.fed.u2) + '</span><span class="l">' + esc(t.fed.l2) + '</span></div>'
